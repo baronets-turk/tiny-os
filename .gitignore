@@ -1,1 +1,4 @@
 /target
+/book/node_modules
+/book/build
+/.playwright-mcp
