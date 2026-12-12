@@ -1,0 +1,9 @@
+[package]
+name = "aarch64"
+description = "What only the arm64 CPU can do: sleep, read its clock, ask the firmware for a restart"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true

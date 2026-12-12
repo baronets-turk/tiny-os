@@ -26,6 +26,17 @@ pub const FRAMEBUFFER: Layout = Layout {
 /// Base of the display engine's registers (MDSS at `0x0C90_0000`, DPU block at +0x1000).
 pub const DPU_BASE: usize = 0x0C90_1000;
 
+/// The ramoops area Android keeps for crash logs, split as the phone's kernel splits it
+/// (sizes read from `/sys/module/ramoops/parameters` on the phone).
+pub const RAMOOPS: ramoops::Layout = ramoops::Layout {
+    base: 0xAC00_0000,
+    size: 0x20_0000,
+    console_size: 0x4_0000,
+    ftrace_size: 0x1000,
+    pmsg_size: 0x4_0000,
+    device_info_size: 0x1000,
+};
+
 /// Base of the application processors' watchdog (APSS WDT).
 pub const WATCHDOG_BASE: usize = 0x1781_7000;
 

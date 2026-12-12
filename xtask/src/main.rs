@@ -2,11 +2,13 @@
 //!
 //! - `build`: kernel ELF → flat Image → gzip → + device tree → Android boot image.
 //! - `boot`:  build, then `fastboot boot` it (the image lives in RAM only).
+//! - `run`:   build, boot, wait until our OS restarts the phone into Android, print its log.
 //! - `check`: format check, clippy for the Mac and the phone, unit tests.
 
 mod arm64;
 mod bootimg;
 mod flat;
+mod phone;
 
 use std::error::Error;
 use std::io::Write;
@@ -28,8 +30,9 @@ fn main() {
     let result = match command.as_str() {
         "build" => build().map(|path| println!("{}", path.display())),
         "boot" => boot(),
+        "run" => run_on_phone(),
         "check" => check(),
-        _ => Err("usage: cargo xtask build | boot | check".into()),
+        _ => Err("usage: cargo xtask build | boot | run | check".into()),
     };
     if let Err(e) = result {
         eprintln!("error: {e}");
@@ -107,7 +110,18 @@ fn build() -> Result<PathBuf> {
 
 fn boot() -> Result {
     let image = build()?;
-    run(Command::new("fastboot").arg("boot").arg(image))
+    phone::enter_fastboot()?;
+    phone::boot(&image)
+}
+
+fn run_on_phone() -> Result {
+    boot()?;
+    let log = phone::previous_log()?;
+    let path = root().join("target/os/last-log.txt");
+    fs::write(&path, &log)?;
+    println!("{log}");
+    eprintln!("(saved to {})", path.display());
+    Ok(())
 }
 
 fn check() -> Result {

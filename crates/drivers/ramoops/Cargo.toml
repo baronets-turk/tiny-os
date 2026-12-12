@@ -1,0 +1,9 @@
+[package]
+name = "ramoops"
+description = "Writes our log into Linux's ramoops console zone, so Android shows it after a restart"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true

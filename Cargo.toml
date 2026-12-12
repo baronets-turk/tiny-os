@@ -3,8 +3,10 @@ resolver = "3"
 members = [
     "crates/hal",
     "crates/gfx",
+    "crates/arch/aarch64",
     "crates/drivers/simplefb",
     "crates/drivers/mdss",
+    "crates/drivers/ramoops",
     "crates/board/cheeseburger",
     "crates/kernel",
     "xtask",
@@ -12,8 +14,10 @@ members = [
 default-members = [
     "crates/hal",
     "crates/gfx",
+    "crates/arch/aarch64",
     "crates/drivers/simplefb",
     "crates/drivers/mdss",
+    "crates/drivers/ramoops",
     "crates/board/cheeseburger",
     "xtask",
 ]
@@ -28,6 +32,8 @@ hal = { path = "crates/hal" }
 gfx = { path = "crates/gfx" }
 simplefb = { path = "crates/drivers/simplefb" }
 mdss = { path = "crates/drivers/mdss" }
+ramoops = { path = "crates/drivers/ramoops" }
+aarch64 = { path = "crates/arch/aarch64" }
 cheeseburger = { path = "crates/board/cheeseburger" }
 
 [workspace.lints.rust]
