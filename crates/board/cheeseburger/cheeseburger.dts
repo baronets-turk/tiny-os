@@ -1,0 +1,30 @@
+/dts-v1/;
+
+/ {
+	#address-cells = <2>;
+	#size-cells = <2>;
+	model = "OnePlus 5 (Rust OS)";
+	compatible = "oneplus,cheeseburger", "qcom,msm8998";
+	qcom,msm-id = <0x124 0x20001>;
+	qcom,board-id = <0x08 0x00 0x41db 0x18>;
+
+	chosen {
+		bootargs = "";
+	};
+
+	memory {
+		device_type = "memory";
+		reg = <0 0 0 0>;
+	};
+
+	reserved-memory {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		splash_region@9d400000 {
+			reg = <0 0x9d400000 0 0x2400000>;
+			no-map;
+		};
+	};
+};

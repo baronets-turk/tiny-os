@@ -1,0 +1,9 @@
+[package]
+name = "hal"
+description = "Hardware-abstraction traits that drivers implement and the rest of the OS uses"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true

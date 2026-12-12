@@ -1,0 +1,45 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/hal",
+    "crates/gfx",
+    "crates/drivers/simplefb",
+    "crates/drivers/mdss",
+    "crates/board/cheeseburger",
+    "crates/kernel",
+    "xtask",
+]
+default-members = [
+    "crates/hal",
+    "crates/gfx",
+    "crates/drivers/simplefb",
+    "crates/drivers/mdss",
+    "crates/board/cheeseburger",
+    "xtask",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-2.0-only"
+
+[workspace.dependencies]
+hal = { path = "crates/hal" }
+gfx = { path = "crates/gfx" }
+simplefb = { path = "crates/drivers/simplefb" }
+mdss = { path = "crates/drivers/mdss" }
+cheeseburger = { path = "crates/board/cheeseburger" }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+opt-level = "s"
+debug = true

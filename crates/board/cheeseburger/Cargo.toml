@@ -1,0 +1,12 @@
+[package]
+name = "cheeseburger"
+description = "Facts about the OnePlus 5 (codename cheeseburger, Qualcomm MSM8998): addresses and the device tree"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+simplefb.workspace = true
+
+[lints]
+workspace = true

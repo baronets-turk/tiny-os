@@ -1,0 +1,21 @@
+[package]
+name = "kernel"
+description = "The kernel: entry from the bootloader, exception vectors, and (for now) everything else"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "kernel"
+test = false
+bench = false
+
+[dependencies]
+hal.workspace = true
+gfx.workspace = true
+simplefb.workspace = true
+mdss.workspace = true
+cheeseburger.workspace = true
+
+[lints]
+workspace = true

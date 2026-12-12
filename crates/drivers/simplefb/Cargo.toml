@@ -1,0 +1,12 @@
+[package]
+name = "simplefb"
+description = "Driver for a framebuffer the bootloader already set up: we only write pixels to its memory"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+hal.workspace = true
+
+[lints]
+workspace = true
