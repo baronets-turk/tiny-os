@@ -5,15 +5,15 @@ Course.lesson({
   id: 'ch1', num: 1, label: '1', minutes: 20,
   part: { en: 'Getting control', ru: 'Получаем управление' },
   title: { en: 'A note in memory', ru: 'Записка в памяти' },
-  summary: { en: 'The kernel writes a log into RAM that survives a restart, restarts the phone through the firmware, and Android hands the log to the Mac.', ru: 'Ядро пишет журнал в RAM, которая переживает перезагрузку, перезагружает телефон через прошивку, и Android отдаёт журнал на Mac.' },
+  summary: { en: 'The kernel writes a log into RAM that survives a restart, restarts the phone through the firmware, and Android hands the log to the computer.', ru: 'Ядро пишет журнал в RAM, которая переживает перезагрузку, перезагружает телефон через прошивку, и Android отдаёт журнал на компьютер.' },
   blocks: [
     { type: 'lead', log: FIRST_RUN.split('\n').slice(4).join('\n'), logTitle: { en: 'target/os/last-log.txt after the first run', ru: 'target/os/last-log.txt после первого запуска' }, html: {
-      en: '<p>After <a href="?ch=ch0">chapter 0</a> the kernel\'s only output is coloured squares. Reading them means taking a photo of the phone and decoding 32 squares per number by eye. That is bearable for a few numbers, not for text.</p><p>This chapter gives the kernel a log: text it writes as it runs, and the Mac prints it. The log shown here is from the first run.</p>',
-      ru: '<p>После <a href="?ch=ch0">главы 0</a> ядро умеет выводить только цветные квадратики. Чтобы их прочитать, надо сфотографировать телефон и разобрать глазами по 32 квадратика на число. Для нескольких чисел это терпимо, для текста — нет.</p><p>В этой главе у ядра появляется журнал: текст, который оно пишет по ходу работы, а Mac его печатает. Ниже — журнал первого же запуска.</p>',
+      en: '<p>After <a href="?ch=ch0">chapter 0</a> the kernel\'s only output is coloured squares. Reading them means taking a photo of the phone and decoding 32 squares per number by eye. That is bearable for a few numbers, not for text.</p><p>This chapter gives the kernel a log: text it writes as it runs, and the computer prints it. The log shown here is from the first run.</p>',
+      ru: '<p>После <a href="?ch=ch0">главы 0</a> ядро умеет выводить только цветные квадратики. Чтобы их прочитать, надо сфотографировать телефон и разобрать глазами по 32 квадратика на число. Для нескольких чисел это терпимо, для текста — нет.</p><p>В этой главе у ядра появляется журнал: текст, который оно пишет по ходу работы, а компьютер его печатает. Ниже — журнал первого же запуска.</p>',
     } },
     { type: 'text', html: {
-      en: '<p>Text could leave the phone in two ways: a serial port or USB. The serial port is a pair of wires on the board, not reachable without opening the phone. USB needs a driver for the chip\'s USB controller, and the kernel has none. Android, though, has the same problem when its own kernel crashes: a crashing kernel cannot rely on its storage driver to save the last messages. So Linux keeps them in a reserved piece of RAM and picks them up after the restart.</p><p>The idea of this chapter is to write into that same piece of RAM, in the same format, then restart the phone and let the next Android pick up my text instead. Android shows it as a file, and the Mac reads the file over adb. It works because of two facts: RAM keeps its contents through a restart, and Linux looks at that area at every boot. <code>cargo xtask run</code> does this.</p>',
-      ru: '<p>Вывести текст из телефона можно двумя путями: через последовательный порт или через USB. Последовательный порт — пара проводков на плате, до них не добраться, не вскрыв телефон. Для USB нужен драйвер USB-контроллера чипа, а его у ядра нет. Зато у Android та же беда, когда падает его собственное ядро: падающее ядро не может положиться на драйвер хранилища, чтобы сохранить последние сообщения. Поэтому Linux держит их в зарезервированном куске RAM и подбирает после перезагрузки.</p><p>Идея главы — писать в тот же кусок RAM в том же формате, потом перезагрузить телефон, и пусть следующий Android подберёт вместо своего мой текст. Android показывает его файлом, а Mac читает файл через adb. Это работает благодаря двум фактам: RAM сохраняет содержимое при перезагрузке, а Linux при каждой загрузке заглядывает в эту область. Это делает <code>cargo xtask run</code>.</p>',
+      en: '<p>Text could leave the phone in two ways: a serial port or USB. The serial port is a pair of wires on the board, not reachable without opening the phone. USB needs a driver for the chip\'s USB controller, and the kernel has none. Android, though, has the same problem when its own kernel crashes: a crashing kernel cannot rely on its storage driver to save the last messages. So Linux keeps them in a reserved piece of RAM and picks them up after the restart.</p><p>The idea of this chapter is to write into that same piece of RAM, in the same format, then restart the phone and let the next Android pick up this text instead of its own. Android shows it as a file, and the computer reads the file over adb. It works because of two facts: RAM keeps its contents through a restart, and Linux looks at that area at every boot. <code>cargo xtask run</code> does this.</p>',
+      ru: '<p>Вывести текст из телефона можно двумя путями: через последовательный порт или через USB. Последовательный порт — пара проводков на плате, до них не добраться, не вскрыв телефон. Для USB нужен драйвер USB-контроллера чипа, а его у ядра нет. Зато у Android та же беда, когда падает его собственное ядро: падающее ядро не может положиться на драйвер хранилища, чтобы сохранить последние сообщения. Поэтому Linux держит их в зарезервированном куске RAM и подбирает после перезагрузки.</p><p>Идея главы — писать в тот же кусок RAM в том же формате, потом перезагрузить телефон, и пусть следующий Android подберёт этот текст вместо своего. Android показывает его файлом, а компьютер читает файл через adb. Это работает благодаря двум фактам: RAM сохраняет содержимое при перезагрузке, а Linux при каждой загрузке заглядывает в эту область. Это делает <code>cargo xtask run</code>.</p>',
     } },
 
     { type: 'h', id: 'ramoops', text: { en: 'Android keeps 2 MB of RAM for crash logs at 0xAC000000', ru: 'Android держит 2 МБ RAM для журналов падений по адресу 0xAC000000' } },
@@ -132,8 +132,8 @@ Course.lesson({
       },
     },
     { type: 'text', html: {
-      en: '<p>Linux splits the 2 MB into zones that follow each other from the start: crash-dump records take whatever is left, then the console (256 KB), ftrace, pmsg and OnePlus\'s device-info zone. Left for the dumps: <code>0x200000 − 0x40000 − 0x1000 − 0x40000 − 0x1000</code> = <b>0x17E000</b>. So the console starts at <b>0xAC17E000</b>.</p><p>I first computed it by hand and got <code>0xAC17F000</code>, one 4 KB zone short. The unit test on the Mac gave <code>0xAC17E000</code>; the mistake was in my count.</p>',
-      ru: '<p>Linux делит 2 МБ на зоны, которые идут одна за другой от начала: записи дампов падений забирают всё, что останется, потом консоль (256 КБ), ftrace, pmsg и зона device info от OnePlus. Дампам остаётся <code>0x200000 − 0x40000 − 0x1000 − 0x40000 − 0x1000</code> = <b>0x17E000</b>. Значит, консоль начинается с <b>0xAC17E000</b>.</p><p>Сначала я посчитал руками и получил <code>0xAC17F000</code>, на одну зону в 4 КБ меньше. Тест на Mac дал <code>0xAC17E000</code>, ошибка была в моём подсчёте.</p>',
+      en: '<p>Linux splits the 2 MB into zones that follow each other from the start: crash-dump records take whatever is left, then the console (256 KB), ftrace, pmsg and OnePlus\'s device-info zone. Left for the dumps: <code>0x200000 − 0x40000 − 0x1000 − 0x40000 − 0x1000</code> = <b>0x17E000</b>. So the console starts at <b>0xAC17E000</b>.</p><p>I first computed it by hand and got <code>0xAC17F000</code>, one 4 KB zone short. The unit test gave <code>0xAC17E000</code>; the mistake was in the hand count.</p>',
+      ru: '<p>Linux делит 2 МБ на зоны, которые идут одна за другой от начала: записи дампов падений забирают всё, что останется, потом консоль (256 КБ), ftrace, pmsg и зона device info от OnePlus. Дампам остаётся <code>0x200000 − 0x40000 − 0x1000 − 0x40000 − 0x1000</code> = <b>0x17E000</b>. Значит, консоль начинается с <b>0xAC17E000</b>.</p><p>Сначала я посчитал руками и получил <code>0xAC17F000</code>, на одну зону в 4 КБ меньше. Юнит-тест дал <code>0xAC17E000</code>, ошибка была в ручном подсчёте.</p>',
     } },
     { type: 'details', kind: 'code', title: { en: '<code>console_base</code> and its test', ru: '<code>console_base</code> и его тест' }, blocks: [
       { type: 'code', from: 'ch01:crates/drivers/ramoops/src/lib.rs', lines: '43-48,214-225', notes: {
@@ -269,7 +269,7 @@ Course.lesson({
         '24-25': { en: 'Start the log first, so everything after it is recorded.', ru: 'Сначала запустить журнал, чтобы всё дальнейшее записалось.' },
         '26-28': { en: 'Read the numbers once; write them to the log; paint the blue screen of chapter 0.', ru: 'Прочитать числа один раз; записать их в журнал; нарисовать синий экран главы 0.' },
         '33-38': { en: 'Wait 3 seconds so a person can see the screen, say <code>bye</code>, then ask the firmware to restart the phone.', ru: 'Подождать 3 секунды, чтобы человек успел увидеть экран, сказать <code>bye</code> и попросить прошивку перезагрузить телефон.' },
-        '40-45': { en: 'A panic now also writes <code>PANIC: …</code> and restarts, so a crash reaches the Mac as text. The exception handler does the same with <code>EXCEPTION vector=… esr=… elr=… far=…</code>. That path has not fired on the phone.', ru: 'Паника теперь тоже пишет <code>PANIC: …</code> и перезагружает, так что падение доходит до Mac текстом. Обработчик исключений делает то же с <code>EXCEPTION vector=… esr=… elr=… far=…</code>. На телефоне этот путь пока не срабатывал.' },
+        '40-45': { en: 'A panic now also writes <code>PANIC: …</code> and restarts, so a crash reaches the computer as text. The exception handler does the same with <code>EXCEPTION vector=… esr=… elr=… far=…</code>. That path has not fired on the phone.', ru: 'Паника теперь тоже пишет <code>PANIC: …</code> и перезагружает, так что падение доходит до компьютера текстом. Обработчик исключений делает то же с <code>EXCEPTION vector=… esr=… elr=… far=…</code>. На телефоне этот путь пока не срабатывал.' },
       } },
       { type: 'code', from: 'ch01:crates/kernel/src/facts.rs', lines: '26-51' },
     ] },
@@ -358,7 +358,7 @@ Course.lesson({
         '21-24': { en: '<code>-&gt; !</code>: this function never returns. If the firmware ignored the request, the CPU stops instead of running on.', ru: '<code>-&gt; !</code>: функция никогда не возвращается. Если прошивка проигнорирует запрос, процессор останавливается, а не едет дальше.' },
         '27-28': { en: 'The function number goes in <code>x0</code>.', ru: 'Номер функции кладётся в <code>x0</code>.' },
         '30-35': { en: '<code>asm!</code> puts one instruction into Rust code. <code>inout("x0") x0</code>: the value goes in through <code>x0</code>, and the firmware\'s answer comes back in the same register. <code>out("x1") _</code> and the rest: the firmware may change <code>x1</code>–<code>x3</code>, so the compiler keeps nothing there.', ru: '<code>asm!</code> вставляет одну инструкцию в код на Rust. <code>inout("x0") x0</code>: значение уходит через <code>x0</code>, и ответ прошивки возвращается в том же регистре. <code>out("x1") _</code> и остальные: прошивка может испортить <code>x1</code>–<code>x3</code>, поэтому компилятор ничего там не держит.' },
-        '40-43': { en: 'A version for non-arm64 targets that never runs; it lets the crate compile on the Mac, where <code>cargo xtask check</code> lints and tests the whole workspace.', ru: 'Вариант не для arm64, который никогда не выполняется; благодаря ему крейт компилируется на Mac, где <code>cargo xtask check</code> проверяет и тестирует весь workspace.' },
+        '40-43': { en: 'A version for non-arm64 targets that never runs; it lets the crate compile on the computer, where <code>cargo xtask check</code> lints and tests the whole workspace.', ru: 'Вариант не для arm64, который никогда не выполняется; благодаря ему крейт компилируется на компьютере, где <code>cargo xtask check</code> проверяет и тестирует весь workspace.' },
       } },
     ] },
     { type: 'details', kind: 'more', title: { en: 'What the bits of <code>0x84000009</code> mean', ru: 'Что значат биты <code>0x84000009</code>' }, blocks: [
@@ -386,7 +386,7 @@ Course.lesson({
     {
       type: 'widget',
       title: { en: 'One run of cargo xtask run', ru: 'Один запуск cargo xtask run' },
-      caption: { en: 'What the Mac does (top) while the phone goes through its states (bottom). Step through it; widths are not to scale. The band at the bottom is the log in RAM at <code>0xAC17E000</code>.', ru: 'Что делает Mac (сверху), пока телефон проходит свои состояния (снизу). Пройдите по шагам; ширины не в масштабе. Полоса внизу — журнал в RAM по адресу <code>0xAC17E000</code>.' },
+      caption: { en: 'What the computer does (top) while the phone goes through its states (bottom). Step through it; widths are not to scale. The band at the bottom is the log in RAM at <code>0xAC17E000</code>.', ru: 'Что делает компьютер (сверху), пока телефон проходит свои состояния (снизу). Пройдите по шагам; ширины не в масштабе. Полоса внизу — журнал в RAM по адресу <code>0xAC17E000</code>.' },
       setup(el, api) {
         const S = api.L({
           en: [
@@ -395,8 +395,8 @@ Course.lesson({
             ['fastboot boot', 'warning', '<code>fastboot boot</code> sends the image. ABL shows its unlocked-bootloader warning for about 10 s.'],
             ['wait', 'kernel', 'The kernel logs into <code>0xAC17E000</code>, paints the blue screen, waits 3 s.'],
             ['wait', 'reset', '<code>psci::system_reset()</code>: the firmware restarts the phone. The log stays in RAM.'],
-            ['adb … cat (fails)', 'Android boots', 'Linux finds a valid DBGC header and saves the log. The Mac asks every 2 s; the command fails until Android is up.'],
-            ['print + save', 'Android up', '<code>cat</code> succeeds: the Mac prints the log and saves it to <code>target/os/last-log.txt</code>.'],
+            ['adb … cat (fails)', 'Android boots', 'Linux finds a valid DBGC header and saves the log. The computer asks every 2 s; the command fails until Android is up.'],
+            ['print + save', 'Android up', '<code>cat</code> succeeds: the computer prints the log and saves it to <code>target/os/last-log.txt</code>.'],
           ],
           ru: [
             ['сборка', 'Android', 'Собираем <code>boot.img</code> (16 КБ). На телефоне ещё Android; консоль ramoops хранит его журнал.'],
@@ -404,17 +404,17 @@ Course.lesson({
             ['fastboot boot', 'предупреждение', '<code>fastboot boot</code> отправляет образ. ABL около 10 с показывает предупреждение о разблокированном загрузчике.'],
             ['ждём', 'ядро', 'Ядро пишет журнал в <code>0xAC17E000</code>, рисует синий экран, ждёт 3 с.'],
             ['ждём', 'перезагрузка', '<code>psci::system_reset()</code>: прошивка перезагружает телефон. Журнал остаётся в RAM.'],
-            ['adb … cat (не выходит)', 'Android грузится', 'Linux находит правильный заголовок DBGC и сохраняет журнал. Mac спрашивает каждые 2 с; команда не срабатывает, пока Android не поднимется.'],
-            ['печать + сохранение', 'Android готов', '<code>cat</code> срабатывает: Mac печатает журнал и сохраняет его в <code>target/os/last-log.txt</code>.'],
+            ['adb … cat (не выходит)', 'Android грузится', 'Linux находит правильный заголовок DBGC и сохраняет журнал. Компьютер спрашивает каждые 2 с; команда не срабатывает, пока Android не поднимется.'],
+            ['печать + сохранение', 'Android готов', '<code>cat</code> срабатывает: компьютер печатает журнал и сохраняет его в <code>target/os/last-log.txt</code>.'],
           ],
         });
         let k = 0;
         const out = api.readout(el);
         const say = () => { out.innerHTML = `<b class="h">${api.L({ en: 'Step', ru: 'Шаг' })} ${k + 1} / ${S.length}</b> · ${S[k][2]}`; };
         const f = api.fig(el, (g, W, H, f) => {
-          const n = S.length, x0 = 66, cw = (W - x0 - 6) / n;
+          const n = S.length, x0 = 82, cw = (W - x0 - 6) / n;
           const acc = api.css('--accent'), hotc = api.css('--hot'), ink = api.css('--ink'), mute = api.css('--mute');
-          const lanes = [[api.L({ en: 'Mac', ru: 'Mac' }), 14], [api.L({ en: 'Phone', ru: 'Телефон' }), 84]];
+          const lanes = [[api.L({ en: 'Computer', ru: 'Компьютер' }), 14], [api.L({ en: 'Phone', ru: 'Телефон' }), 84]];
           const p = f.at;
           let hov = -1;
           for (let i = 0; i < n; i++) if (api.inRect(p, x0 + i * cw, 10, cw, 140)) hov = i;
@@ -443,8 +443,8 @@ Course.lesson({
       },
     },
     { type: 'text', html: {
-      en: '<p>The Mac side lives in <code>xtask/src/phone.rs</code>. If Android is up, it runs <code>adb reboot bootloader</code>; then <code>fastboot boot</code>; then every 2 seconds, for up to 4 minutes, it tries <code>adb shell su -c cat /sys/fs/pstore/console-ramoops-0</code>. The command fails while the phone is in the kernel or still booting; the first time it succeeds, its output is the log. A copy goes to <code>target/os/last-log.txt</code>.</p>',
-      ru: '<p>Сторона Mac живёт в <code>xtask/src/phone.rs</code>. Если поднят Android, она запускает <code>adb reboot bootloader</code>; потом <code>fastboot boot</code>; потом каждые 2 секунды, до 4 минут, пробует <code>adb shell su -c cat /sys/fs/pstore/console-ramoops-0</code>. Пока телефон в ядре или ещё грузится, команда не срабатывает; как только сработает, её вывод и есть журнал. Копия ложится в <code>target/os/last-log.txt</code>.</p>',
+      en: '<p>The computer side lives in <code>xtask/src/phone.rs</code>. If Android is up, it runs <code>adb reboot bootloader</code>; then <code>fastboot boot</code>; then every 2 seconds, for up to 4 minutes, it tries <code>adb shell su -c cat /sys/fs/pstore/console-ramoops-0</code>. The command fails while the phone is in the kernel or still booting; the first time it succeeds, its output is the log. A copy goes to <code>target/os/last-log.txt</code>.</p>',
+      ru: '<p>Сторона компьютера живёт в <code>xtask/src/phone.rs</code>. Если поднят Android, она запускает <code>adb reboot bootloader</code>; потом <code>fastboot boot</code>; потом каждые 2 секунды, до 4 минут, пробует <code>adb shell su -c cat /sys/fs/pstore/console-ramoops-0</code>. Пока телефон в ядре или ещё грузится, команда не срабатывает; как только сработает, её вывод и есть журнал. Копия ложится в <code>target/os/last-log.txt</code>.</p>',
     } },
     { type: 'details', kind: 'code', title: { en: '<code>run_on_phone</code> and the adb side', ru: '<code>run_on_phone</code> и сторона adb' }, blocks: [
       { type: 'code', from: 'ch01:xtask/src/main.rs', lines: '111-125' },
@@ -472,7 +472,7 @@ Course.lesson({
     {
       type: 'widget',
       title: { en: 'The workspace', ru: 'Workspace' },
-      caption: { en: 'New crates are dashed blue. <code>ramoops</code> and <code>aarch64</code> depend on nothing. 25 unit tests, all on the Mac.', ru: 'Новые крейты — синие пунктирные. <code>ramoops</code> и <code>aarch64</code> ни от чего не зависят. 25 юнит-тестов, все на Mac.' },
+      caption: { en: 'New crates are dashed blue. <code>ramoops</code> and <code>aarch64</code> depend on nothing. 25 unit tests, all on the computer.', ru: 'Новые крейты — синие пунктирные. <code>ramoops</code> и <code>aarch64</code> ни от чего не зависят. 25 юнит-тестов, все на компьютере.' },
       setup(el, api) {
         const nodes = [
           { k: 'kernel', name: 'kernel', x: 0.42, y: 0 }, { k: 'xtask', name: 'xtask', x: 0.92, y: 0, mac: true },
@@ -497,8 +497,8 @@ Course.lesson({
 
     { type: 'h', id: 'limits', text: { en: 'The log is one-way and arrives after the restart', ru: 'Журнал односторонний и приходит после перезагрузки' } },
     { type: 'text', html: {
-      en: '<p>The log can be read only after the restart, once Android has booted, and only until the next restart: after it <code>console-ramoops-0</code> holds the log of that Android. <code>cargo xtask run</code> reads it at once and keeps a copy. The Mac cannot answer the kernel. 256 KB fit; older text is overwritten.</p>',
-      ru: '<p>Журнал читается только после перезагрузки, когда Android загрузится, и только до следующей: после неё в <code>console-ramoops-0</code> журнал уже этого Android. <code>cargo xtask run</code> читает его сразу и хранит копию. Ответить ядру Mac не может. Влезает 256 КБ, старое затирается.</p>',
+      en: '<p>The log can be read only after the restart, once Android has booted, and only until the next restart: after it <code>console-ramoops-0</code> holds the log of that Android. <code>cargo xtask run</code> reads it at once and keeps a copy. The computer cannot answer the kernel. 256 KB fit; older text is overwritten.</p>',
+      ru: '<p>Журнал читается только после перезагрузки, когда Android загрузится, и только до следующей: после неё в <code>console-ramoops-0</code> журнал уже этого Android. <code>cargo xtask run</code> читает его сразу и хранит копию. Ответить ядру компьютер не может. Влезает 256 КБ, старое затирается.</p>',
     } },
 
     { type: 'h', id: 'running', text: { en: 'Running it', ru: 'Как запустить' } },
@@ -507,7 +507,7 @@ Course.lesson({
       ru: '<p>Всё из <a href="?ch=ch0#s-ch0-run">главы 0</a> плюс рутованный Android на телефоне, где root выдан шеллу adb: файлы pstore может читать только root. На git-теге <code>ch01</code>, с телефоном на USB, в Android или в режиме fastboot:</p>',
     } },
     { type: 'code', lang: 'sh', code: '$ cargo xtask check\n$ cargo xtask run', notes: {
-      '1': { en: 'Formatting, clippy for the Mac and for the phone, 25 unit tests (5 of them in ramoops).', ru: 'Форматирование, clippy для Mac и для телефона, 25 юнит-тестов (5 из них в ramoops).' },
+      '1': { en: 'Formatting, clippy for the computer and for the phone, 25 unit tests (5 of them in ramoops).', ru: 'Форматирование, clippy для компьютера и для телефона, 25 юнит-тестов (5 из них в ramoops).' },
       '2': { en: 'Builds, reboots into fastboot if needed, boots the kernel, waits for Android (up to 4 minutes) and prints the log.', ru: 'Собирает, при необходимости перезагружает в fastboot, запускает ядро, ждёт Android (до 4 минут) и печатает журнал.' },
     } },
     { type: 'details', kind: 'more', title: { en: 'What other outputs mean', ru: 'Что значат другие выводы' }, blocks: [
