@@ -8,12 +8,12 @@ Course.lesson({
   summary: { en: 'The kernel writes a log into RAM that survives a restart, restarts the phone through the firmware, and Android hands the log to the Mac.', ru: 'Ядро пишет журнал в RAM, которая переживает перезагрузку, перезагружает телефон через прошивку, и Android отдаёт журнал на Mac.' },
   blocks: [
     { type: 'lead', log: FIRST_RUN.split('\n').slice(4).join('\n'), logTitle: { en: 'target/os/last-log.txt after the first run', ru: 'target/os/last-log.txt после первого запуска' }, html: {
-      en: '<p>After <a href="?ch=ch0">chapter 0</a> the kernel\'s only output is coloured squares. Reading them means taking a photo of the phone and decoding 32 squares per number by eye. That works for seven numbers. It does not work for a sentence, or for a hundred lines about what the code did.</p><p>This chapter gives the kernel a log: text it writes as it runs, and the Mac prints it. The log shown here is from the first run.</p>',
-      ru: '<p>После <a href="?ch=ch0">главы 0</a> ядро умеет выводить только цветные квадратики. Чтобы их прочитать, надо сфотографировать телефон и разобрать глазами по 32 квадратика на число. Для семи чисел это работает. Для фразы или сотни строк о том, что делал код, — нет.</p><p>В этой главе у ядра появляется журнал: текст, который оно пишет по ходу работы, а Mac его печатает. Ниже — журнал первого же запуска.</p>',
+      en: '<p>After <a href="?ch=ch0">chapter 0</a> the kernel\'s only output is coloured squares. Reading them means taking a photo of the phone and decoding 32 squares per number by eye. That is bearable for a few numbers, not for text.</p><p>This chapter gives the kernel a log: text it writes as it runs, and the Mac prints it. The log shown here is from the first run.</p>',
+      ru: '<p>После <a href="?ch=ch0">главы 0</a> ядро умеет выводить только цветные квадратики. Чтобы их прочитать, надо сфотографировать телефон и разобрать глазами по 32 квадратика на число. Для нескольких чисел это терпимо, для текста — нет.</p><p>В этой главе у ядра появляется журнал: текст, который оно пишет по ходу работы, а Mac его печатает. Ниже — журнал первого же запуска.</p>',
     } },
     { type: 'text', html: {
-      en: '<p>Text could leave the phone in two ways: a serial port or USB. The serial port is a pair of wires on the board, not reachable without opening the phone. USB needs a driver for the chip\'s USB controller, and the kernel has none. Android, though, has the same problem when its own kernel crashes: a crashing kernel cannot rely on its storage driver to save the last messages. So Linux keeps them in a reserved piece of RAM and picks them up after the restart.</p><p>The idea of this chapter is to write into that same piece of RAM, in the same format, then restart the phone and let the next Android pick up my text instead. Android shows it as a file, and the Mac reads the file over adb. It works because of two facts: RAM keeps its contents through a restart, and Linux looks at that area at every boot. One command on the Mac, <code>cargo xtask run</code>, does the whole loop. Nobody touches the phone.</p>',
-      ru: '<p>Вывести текст из телефона можно двумя путями: через последовательный порт или через USB. Последовательный порт — пара проводков на плате, до них не добраться, не вскрыв телефон. Для USB нужен драйвер USB-контроллера чипа, а его у ядра нет. Зато у Android та же беда, когда падает его собственное ядро: падающее ядро не может положиться на драйвер хранилища, чтобы сохранить последние сообщения. Поэтому Linux держит их в зарезервированном куске RAM и подбирает после перезагрузки.</p><p>Идея главы — писать в тот же кусок RAM в том же формате, потом перезагрузить телефон, и пусть следующий Android подберёт вместо своего мой текст. Android показывает его файлом, а Mac читает файл через adb. Это работает благодаря двум фактам: RAM сохраняет содержимое при перезагрузке, а Linux при каждой загрузке заглядывает в эту область. Одна команда на Mac, <code>cargo xtask run</code>, проходит весь цикл. Телефона никто не касается.</p>',
+      en: '<p>Text could leave the phone in two ways: a serial port or USB. The serial port is a pair of wires on the board, not reachable without opening the phone. USB needs a driver for the chip\'s USB controller, and the kernel has none. Android, though, has the same problem when its own kernel crashes: a crashing kernel cannot rely on its storage driver to save the last messages. So Linux keeps them in a reserved piece of RAM and picks them up after the restart.</p><p>The idea of this chapter is to write into that same piece of RAM, in the same format, then restart the phone and let the next Android pick up my text instead. Android shows it as a file, and the Mac reads the file over adb. It works because of two facts: RAM keeps its contents through a restart, and Linux looks at that area at every boot. <code>cargo xtask run</code> does this.</p>',
+      ru: '<p>Вывести текст из телефона можно двумя путями: через последовательный порт или через USB. Последовательный порт — пара проводков на плате, до них не добраться, не вскрыв телефон. Для USB нужен драйвер USB-контроллера чипа, а его у ядра нет. Зато у Android та же беда, когда падает его собственное ядро: падающее ядро не может положиться на драйвер хранилища, чтобы сохранить последние сообщения. Поэтому Linux держит их в зарезервированном куске RAM и подбирает после перезагрузки.</p><p>Идея главы — писать в тот же кусок RAM в том же формате, потом перезагрузить телефон, и пусть следующий Android подберёт вместо своего мой текст. Android показывает его файлом, а Mac читает файл через adb. Это работает благодаря двум фактам: RAM сохраняет содержимое при перезагрузке, а Linux при каждой загрузке заглядывает в эту область. Это делает <code>cargo xtask run</code>.</p>',
     } },
 
     { type: 'h', id: 'ramoops', text: { en: 'Android keeps 2 MB of RAM for crash logs at 0xAC000000', ru: 'Android держит 2 МБ RAM для журналов падений по адресу 0xAC000000' } },
@@ -67,8 +67,8 @@ Course.lesson({
     } },
     { type: 'code', lang: 'console', code: 'reboot: Restarting system' },
     { type: 'text', html: {
-      en: '<p>That text went through ABL, the chapter 0 kernel and a long-press reset, and Linux still found it. So if the kernel writes the same format at the same place, the next Android shows it.</p>',
-      ru: '<p>Этот текст прошёл через ABL, ядро главы 0 и перезагрузку долгим нажатием, и Linux всё равно его нашёл. Значит, если ядро запишет тот же формат в то же место, следующий Android его покажет.</p>',
+      en: '<p>So this area survived the chapter 0 kernel and a restart. If the same format is written there, the next Android shows it.</p>',
+      ru: '<p>Значит, эта область пережила запуск ядра главы 0 и перезагрузку. Если записать туда тот же формат, следующий Android его покажет.</p>',
     } },
 
     { type: 'h', id: 'zone', text: { en: 'The console zone starts at 0xAC17E000', ru: 'Зона консоли начинается с 0xAC17E000' } },
@@ -132,8 +132,8 @@ Course.lesson({
       },
     },
     { type: 'text', html: {
-      en: '<p>Linux splits the 2 MB into zones that follow each other from the start: crash-dump records take whatever is left, then the console (256 KB), ftrace, pmsg and OnePlus\'s device-info zone. Left for the dumps: <code>0x200000 − 0x40000 − 0x1000 − 0x40000 − 0x1000</code> = <b>0x17E000</b>. So the console starts at <b>0xAC17E000</b>.</p><p>I first computed it by hand and got <code>0xAC17F000</code>, one 4 KB zone short. The unit test on the Mac said <code>0xAC17E000</code>. The test was right.</p>',
-      ru: '<p>Linux делит 2 МБ на зоны, которые идут одна за другой от начала: записи дампов падений забирают всё, что останется, потом консоль (256 КБ), ftrace, pmsg и зона device info от OnePlus. Дампам остаётся <code>0x200000 − 0x40000 − 0x1000 − 0x40000 − 0x1000</code> = <b>0x17E000</b>. Значит, консоль начинается с <b>0xAC17E000</b>.</p><p>Сначала я посчитал руками и получил <code>0xAC17F000</code>, на одну зону в 4 КБ меньше. Тест на Mac сказал <code>0xAC17E000</code>. Прав был тест.</p>',
+      en: '<p>Linux splits the 2 MB into zones that follow each other from the start: crash-dump records take whatever is left, then the console (256 KB), ftrace, pmsg and OnePlus\'s device-info zone. Left for the dumps: <code>0x200000 − 0x40000 − 0x1000 − 0x40000 − 0x1000</code> = <b>0x17E000</b>. So the console starts at <b>0xAC17E000</b>.</p><p>I first computed it by hand and got <code>0xAC17F000</code>, one 4 KB zone short. The unit test on the Mac gave <code>0xAC17E000</code>; the mistake was in my count.</p>',
+      ru: '<p>Linux делит 2 МБ на зоны, которые идут одна за другой от начала: записи дампов падений забирают всё, что останется, потом консоль (256 КБ), ftrace, pmsg и зона device info от OnePlus. Дампам остаётся <code>0x200000 − 0x40000 − 0x1000 − 0x40000 − 0x1000</code> = <b>0x17E000</b>. Значит, консоль начинается с <b>0xAC17E000</b>.</p><p>Сначала я посчитал руками и получил <code>0xAC17F000</code>, на одну зону в 4 КБ меньше. Тест на Mac дал <code>0xAC17E000</code>, ошибка была в моём подсчёте.</p>',
     } },
     { type: 'details', kind: 'code', title: { en: '<code>console_base</code> and its test', ru: '<code>console_base</code> и его тест' }, blocks: [
       { type: 'code', from: 'ch01:crates/drivers/ramoops/src/lib.rs', lines: '43-48,214-225', notes: {
@@ -151,8 +151,8 @@ Course.lesson({
 
     { type: 'h', id: 'format', text: { en: 'A zone is a 12-byte header and a ring of text', ru: 'Зона — это заголовок в 12 байт и кольцо текста' } },
     { type: 'text', html: {
-      en: '<p>The console zone is 256 KB, and a kernel may write more than that. Linux keeps it as a ring buffer: text goes in from the start, and when the write position reaches the end it jumps back to the start and overwrites the oldest text. The log never runs out of space; it only forgets its oldest part. To read a ring back in order, a reader needs two numbers: where the next byte would go and how much of the ring holds text. The zone\'s header holds them.</p>',
-      ru: '<p>Зона консоли — 256 КБ, а ядро может написать больше. Linux держит её кольцевым буфером: текст пишется с начала, а когда позиция записи доходит до конца, она прыгает в начало и затирает самый старый текст. Место у журнала никогда не кончается, забывается только самое старое. Чтобы прочитать кольцо по порядку, нужны два числа: куда пойдёт следующий байт и сколько кольца занято текстом. Их хранит заголовок зоны.</p>',
+      en: '<p>The console zone is 256 KB, and a kernel may write more than that. Linux keeps it as a ring buffer: text goes in from the start, and when the write position reaches the end it jumps back to the start and overwrites the oldest text. To read a ring back in order, a reader needs two numbers: where the next byte would go and how much of the ring holds text. The zone\'s header holds them.</p>',
+      ru: '<p>Зона консоли — 256 КБ, а ядро может написать больше. Linux держит её кольцевым буфером: текст пишется с начала, а когда позиция записи доходит до конца, она прыгает в начало и затирает самый старый текст. Чтобы прочитать кольцо по порядку, нужны два числа: куда пойдёт следующий байт и сколько кольца занято текстом. Их хранит заголовок зоны.</p>',
     } },
     {
       type: 'widget',
@@ -231,8 +231,8 @@ Course.lesson({
 
     { type: 'h', id: 'crate', text: { en: 'The ramoops crate writes that format; its tests read it back like Linux', ru: 'Крейт ramoops пишет этот формат; его тесты читают его как Linux' } },
     { type: 'text', html: {
-      en: '<p>The format is one small crate, <code>drivers/ramoops</code>. It does not know where the zone is; the board crate passes the address. It writes through a trait, <code>Memory</code>: on the phone that is <code>PhysMemory</code>, real RAM written with volatile stores; in the tests it is a <code>Vec&lt;u8&gt;</code>. A test helper reads the bytes back with Linux\'s checks and Linux\'s two-piece copy. Five tests: the signature spells DBGC, a fresh zone is valid and empty, Linux reads back what was written, a full ring keeps the newest text in order, and the OnePlus console address.</p><p>The header is rewritten after every write, so the zone is valid at any moment. If the kernel hangs, a long press on power still delivers everything written before the hang.</p>',
-      ru: '<p>Формат — это один маленький крейт, <code>drivers/ramoops</code>. Где лежит зона, он не знает; адрес передаёт крейт платы. Пишет он через трейт <code>Memory</code>: на телефоне это <code>PhysMemory</code>, настоящая RAM с volatile-записями; в тестах — <code>Vec&lt;u8&gt;</code>. Вспомогательная функция тестов читает байты обратно с проверками Linux и его копированием в два куска. Тестов пять: сигнатура читается как DBGC, свежая зона корректна и пуста, Linux читает записанное, полное кольцо хранит новейший текст по порядку, и адрес консоли OnePlus.</p><p>Заголовок переписывается после каждой записи, так что зона корректна в любой момент. Если ядро зависнет, долгое нажатие на питание всё равно доставит всё, что записано до зависания.</p>',
+      en: '<p>The format is one small crate, <code>drivers/ramoops</code>. It does not know where the zone is; the board crate passes the address. It writes through a trait, <code>Memory</code>: on the phone that is <code>PhysMemory</code>, real RAM written with volatile stores; in the tests it is a <code>Vec&lt;u8&gt;</code>. A test helper reads the bytes back with Linux\'s checks and Linux\'s two-piece copy. Five tests: the signature spells DBGC, a fresh zone is valid and empty, Linux reads back what was written, a full ring keeps the newest text in order, and the OnePlus console address.</p><p>The header is rewritten after every write.</p>',
+      ru: '<p>Формат — это один маленький крейт, <code>drivers/ramoops</code>. Где лежит зона, он не знает; адрес передаёт крейт платы. Пишет он через трейт <code>Memory</code>: на телефоне это <code>PhysMemory</code>, настоящая RAM с volatile-записями; в тестах — <code>Vec&lt;u8&gt;</code>. Вспомогательная функция тестов читает байты обратно с проверками Linux и его копированием в два куска. Тестов пять: сигнатура читается как DBGC, свежая зона корректна и пуста, Linux читает записанное, полное кольцо хранит новейший текст по порядку, и адрес консоли OnePlus.</p><p>Заголовок переписывается после каждой записи.</p>',
     } },
     { type: 'details', kind: 'code', title: { en: '<code>ConsoleZone</code>: the writer', ru: '<code>ConsoleZone</code>: писатель' }, blocks: [
       { type: 'code', from: 'ch01:crates/drivers/ramoops/src/lib.rs', lines: '100-148', notes: {
@@ -276,8 +276,8 @@ Course.lesson({
 
     { type: 'h', id: 'psci', text: { en: 'The firmware restarts the phone on request: PSCI <code>SYSTEM_RESET</code>', ru: 'Прошивка перезагружает телефон по просьбе: PSCI <code>SYSTEM_RESET</code>' } },
     { type: 'text', html: {
-      en: '<p>Once the log is written, the phone has to restart so Android can read it. Restarting means telling the chip\'s power hardware to reset everything, and how that is done differs from chip to chip. Arm leaves it to the firmware: the secure firmware at EL3 (<a href="?ch=ch0#s-ch0-startup">chapter 0</a>) ships with the chip and knows how. PSCI is Arm\'s standard list of requests an OS may send it: switch a CPU core on or off, power off, restart. So the same call restarts any arm64 phone whose firmware speaks PSCI, and the kernel needs no driver for the power hardware.</p>',
-      ru: '<p>Когда журнал записан, телефон надо перезагрузить, чтобы его прочитал Android. Перезагрузить — значит велеть железу питания чипа сбросить всё, и делается это на каждом чипе по-своему. Arm поручает это прошивке: защищённая прошивка на EL3 (<a href="?ch=ch0#s-ch0-startup">глава 0</a>) поставляется вместе с чипом и знает как. PSCI — стандартный список запросов от Arm, которые ОС может ей слать: включить или выключить ядро процессора, выключить питание, перезагрузить. Поэтому один и тот же вызов перезагружает любой arm64-телефон, чья прошивка говорит на PSCI, и ядру не нужен драйвер железа питания.</p>',
+      en: '<p>Once the log is written, the phone has to restart so Android can read it. Restarting means telling the chip\'s power hardware to reset everything, and how that is done differs from chip to chip. Arm leaves it to the firmware: the secure firmware at EL3 (<a href="?ch=ch0#s-ch0-startup">chapter 0</a>) ships with the chip and knows how. PSCI is Arm\'s standard list of requests an OS may send it: switch a CPU core on or off, power off, restart. On this phone a restart is one such request; it needs no power driver.</p>',
+      ru: '<p>Когда журнал записан, телефон надо перезагрузить, чтобы его прочитал Android. Перезагрузить — значит велеть железу питания чипа сбросить всё, и делается это на каждом чипе по-своему. Arm поручает это прошивке: защищённая прошивка на EL3 (<a href="?ch=ch0#s-ch0-startup">глава 0</a>) поставляется вместе с чипом и знает как. PSCI — стандартный список запросов от Arm, которые ОС может ей слать: включить или выключить ядро процессора, выключить питание, перезагрузить. На этом телефоне перезагрузка — один такой запрос; драйвер питания для неё не нужен.</p>',
     } },
     {
       type: 'widget',
@@ -346,8 +346,8 @@ Course.lesson({
     { type: 'details', kind: 'phone', title: { en: 'Does your phone speak PSCI, and through which instruction', ru: 'Говорит ли свой телефон на PSCI и через какую инструкцию' }, blocks: [
       { type: 'code', lang: 'console', code: "$ su -c 'cat /sys/firmware/devicetree/base/psci/compatible; echo'\narm,psci-1.0\n$ su -c 'cat /sys/firmware/devicetree/base/psci/method; echo'\nsmc" },
       { type: 'text', html: {
-        en: '<p><code>method</code> names the instruction: <code>smc</code> goes to the firmware at EL3, <code>hvc</code> to a hypervisor at EL2. The function numbers are the same on any arm64 phone; they come from Arm\'s PSCI specification (DEN0022).</p>',
-        ru: '<p><code>method</code> называет инструкцию: <code>smc</code> идёт к прошивке на EL3, <code>hvc</code> — к гипервизору на EL2. Номера функций одинаковы на любом arm64-телефоне; они из спецификации PSCI от Arm (DEN0022).</p>',
+        en: '<p><code>method</code> names the instruction: <code>smc</code> goes to the firmware at EL3, <code>hvc</code> to a hypervisor at EL2. The function numbers come from Arm\'s PSCI specification (DEN0022).</p>',
+        ru: '<p><code>method</code> называет инструкцию: <code>smc</code> идёт к прошивке на EL3, <code>hvc</code> — к гипервизору на EL2. Номера функций берутся из спецификации PSCI (DEN0022).</p>',
       } },
     ] },
     { type: 'details', kind: 'code', title: { en: 'One instruction of inline assembly', ru: 'Одна инструкция встроенного ассемблера' }, blocks: [
@@ -382,7 +382,7 @@ Course.lesson({
       } },
     ] },
 
-    { type: 'h', id: 'run', text: { en: '<code>cargo xtask run</code> does the whole loop', ru: '<code>cargo xtask run</code> проходит весь цикл' } },
+    { type: 'h', id: 'run', text: { en: 'What <code>cargo xtask run</code> does', ru: 'Что делает <code>cargo xtask run</code>' } },
     {
       type: 'widget',
       title: { en: 'One run of cargo xtask run', ru: 'Один запуск cargo xtask run' },
@@ -464,8 +464,8 @@ Course.lesson({
       ['<code>bye</code>', '', { en: 'The last line before <code>SYSTEM_RESET</code>.', ru: 'Последняя строка перед <code>SYSTEM_RESET</code>.' }],
     ] },
     { type: 'text', html: {
-      en: '<p><code>bye</code> reached the Mac, so the whole loop worked on the first run: log, wait, reset, Linux accepted the header, adb read the file. The kernel image grew from 5 568 to <b>14 545</b> bytes, most of it Rust\'s formatting code, and the boot image from 12 to 16 KB.</p>',
-      ru: '<p><code>bye</code> дошёл до Mac, значит, весь цикл сработал с первого запуска: журнал, ожидание, перезагрузка, Linux принял заголовок, adb прочитал файл. Образ ядра вырос с 5 568 до <b>14 545</b> байт, в основном за счёт кода форматирования Rust, а boot image — с 12 до 16 КБ.</p>',
+      en: '<p>This is the first run; everything worked at once. The kernel image grew from 5 568 to <b>14 545</b> bytes, most of it Rust\'s formatting code, and the boot image from 12 to 16 KB.</p>',
+      ru: '<p>Это первый запуск, всё сработало сразу. Образ ядра вырос с 5 568 до <b>14 545</b> байт, в основном за счёт кода форматирования Rust, а boot image — с 12 до 16 КБ.</p>',
     } },
 
     { type: 'h', id: 'crates', text: { en: 'Two new crates: ramoops and aarch64', ru: 'Два новых крейта: ramoops и aarch64' } },
@@ -497,8 +497,8 @@ Course.lesson({
 
     { type: 'h', id: 'limits', text: { en: 'The log is one-way and arrives after the restart', ru: 'Журнал односторонний и приходит после перезагрузки' } },
     { type: 'text', html: {
-      en: '<ul><li><b>One-way.</b> The kernel talks; the Mac cannot answer.</li><li><b>Delayed.</b> The log is readable only after the restart, once Android has booted.</li><li><b>Read it before the next restart.</b> One more restart and <code>console-ramoops-0</code> holds the log of the Android that just ran. <code>cargo xtask run</code> reads at once and keeps a copy.</li><li><b>256 KB.</b> A longer log loses its oldest lines, never its newest.</li></ul>',
-      ru: '<ul><li><b>Односторонний.</b> Ядро говорит, Mac ответить не может.</li><li><b>С задержкой.</b> Журнал можно прочитать только после перезагрузки, когда Android загрузится.</li><li><b>Читать до следующей перезагрузки.</b> Ещё одна перезагрузка — и в <code>console-ramoops-0</code> журнал только что работавшего Android. <code>cargo xtask run</code> читает сразу и хранит копию.</li><li><b>256 КБ.</b> Более длинный журнал теряет самые старые строки, но никогда — самые новые.</li></ul>',
+      en: '<p>The log can be read only after the restart, once Android has booted, and only until the next restart: after it <code>console-ramoops-0</code> holds the log of that Android. <code>cargo xtask run</code> reads it at once and keeps a copy. The Mac cannot answer the kernel. 256 KB fit; older text is overwritten.</p>',
+      ru: '<p>Журнал читается только после перезагрузки, когда Android загрузится, и только до следующей: после неё в <code>console-ramoops-0</code> журнал уже этого Android. <code>cargo xtask run</code> читает его сразу и хранит копию. Ответить ядру Mac не может. Влезает 256 КБ, старое затирается.</p>',
     } },
 
     { type: 'h', id: 'running', text: { en: 'Running it', ru: 'Как запустить' } },
