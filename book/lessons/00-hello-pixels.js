@@ -6,13 +6,13 @@ Course.glossary({
   'fastboot': { term: { en: 'fastboot', ru: 'fastboot' }, en: 'A USB protocol spoken by the bootloader, and the computer program of the same name. <code>fastboot boot img</code> sends an image into RAM and starts it once; <code>fastboot flash</code> would write it to storage (this book never does).', ru: 'Протокол поверх USB, на котором говорит загрузчик, и одноимённая программа на компьютере. <code>fastboot boot img</code> отправляет образ в RAM и запускает его один раз; <code>fastboot flash</code> записал бы его в хранилище (в этой книге так не делается).' },
   'boot image': { term: { en: 'boot image', ru: 'boot image' }, en: 'Android\'s container file: a header page, then the kernel, then a ramdisk (a small starter file system). It is what <code>fastboot boot</code> accepts.', ru: 'Контейнер Android: страница заголовка, потом ядро, потом ramdisk (маленькая стартовая файловая система). Именно его принимает <code>fastboot boot</code>.' },
   'device tree': { term: { en: 'device tree', ru: 'дерево устройств' }, en: 'A data file that describes the hardware to the kernel: how much RAM and where, which devices sit at which addresses. Written as text (<code>.dts</code>), compiled to binary (<code>.dtb</code>) by the tool <code>dtc</code>.', ru: 'Файл с данными, который описывает ядру железо: сколько RAM и где, какие устройства по каким адресам. Пишется текстом (<code>.dts</code>), компилируется в двоичный вид (<code>.dtb</code>) утилитой <code>dtc</code>.' },
-  'soc': { term: { en: 'SoC', ru: 'SoC' }, en: '“System on a chip”: CPU cores, display engine, modem and more on one chip. Here it is the Qualcomm Snapdragon 835, MSM8998.', ru: '«Система на кристалле»: ядра процессора, движок дисплея, модем и многое другое на одном чипе. Здесь это Qualcomm Snapdragon 835, MSM8998.' },
-  'uefi': { term: { en: 'UEFI', ru: 'UEFI' }, en: 'A standard firmware environment, the one PCs use. Qualcomm\'s bootloader here is a UEFI application.', ru: 'Стандартная среда прошивки, которая используется и на ПК. Загрузчик Qualcomm здесь — UEFI-приложение.' },
+  'soc': { term: { en: 'SoC', ru: 'SoC' }, en: '“System on a chip”: CPU cores, display engine, modem and more on one chip. Here it is the Qualcomm Snapdragon 835, MSM8998.', ru: 'System on a chip, «система на кристалле»: ядра процессора, движок дисплея, модем и многое другое на одном чипе. Здесь это Qualcomm Snapdragon 835, MSM8998.' },
+  'uefi': { term: { en: 'UEFI', ru: 'UEFI' }, en: 'Unified Extensible Firmware Interface: a standard firmware environment, the one PCs use. Qualcomm\'s bootloader here is a UEFI application.', ru: 'Unified Extensible Firmware Interface: стандартная среда прошивки, которая используется и на ПК. Загрузчик Qualcomm здесь — UEFI-приложение.' },
   'flat binary': { term: { en: 'flat binary', ru: 'плоский бинарник' }, en: 'Just the bytes exactly as they must lie in memory, nothing else. The CPU can execute these; it cannot execute an ELF file. Linux calls the arm64 flat kernel an <code>Image</code>.', ru: 'Только байты ровно в том виде, в каком они должны лежать в памяти, больше ничего. Процессор может их выполнить; ELF-файл он выполнить не может. Плоское ядро arm64 в Linux называется <code>Image</code>.' },
   'exception level': { term: { en: 'exception level (EL)', ru: 'уровень исключений (EL)' }, en: 'The CPU\'s privilege level. EL0 = apps, EL1 = kernel, EL2 = hypervisor, EL3 = secure firmware. The higher the number, the more the code may do.', ru: 'Уровень привилегий процессора. EL0 — приложения, EL1 — ядро, EL2 — гипервизор, EL3 — защищённая прошивка. Чем больше номер, тем больше позволено коду.' },
   'interrupt': { term: { en: 'interrupt', ru: 'прерывание' }, en: 'A signal from hardware (a timer, a button) that makes the CPU drop what it does and run a handler.', ru: 'Сигнал от железа (таймера, кнопки), который заставляет процессор бросить текущее дело и выполнить обработчик.' },
   'bss': { term: { en: '.bss', ru: '.bss' }, en: 'The part of a program for global variables that start at zero. Its zeros are not stored in the file, so the kernel must clear that memory itself.', ru: 'Часть программы для глобальных переменных, которые начинаются с нуля. Нули не хранятся в файле, поэтому ядро должно само очистить эту память.' },
-  'mmu': { term: { en: 'MMU', ru: 'MMU' }, en: 'Memory management unit: hardware that translates the addresses programs use into physical ones and enforces which program may touch what. Off in chapters 0 and 1.', ru: 'Блок управления памятью: железо, которое переводит адреса, которыми пользуются программы, в физические и следит, какой программе что можно трогать. В главах 0 и 1 выключен.' },
+  'mmu': { term: { en: 'MMU', ru: 'MMU' }, en: 'Memory management unit: hardware that translates the addresses programs use into physical ones and enforces which program may touch what. Off in chapters 0 and 1.', ru: 'Memory management unit, блок управления памятью: железо, которое переводит адреса, которыми пользуются программы, в физические и следит, какой программе что можно трогать. В главах 0 и 1 выключен.' },
   'linker script': { term: { en: 'linker script', ru: 'скрипт линкера' }, en: 'Instructions for the linker (the tool that glues compiled pieces into one program) about which piece goes at which address.', ru: 'Инструкции для линкера (утилиты, которая склеивает скомпилированные куски в одну программу): какой кусок по какому адресу.' },
   'exception': { term: { en: 'exception', ru: 'исключение' }, en: 'Any event that makes the CPU leave its normal flow: a fault (a bad memory access, an unknown instruction), an interrupt, a system call.', ru: 'Любое событие, которое уводит процессор с обычного пути: сбой (плохой доступ к памяти, неизвестная инструкция), прерывание, системный вызов.' },
   'exception vector': { term: { en: 'exception vector', ru: 'вектор исключения' }, en: 'An entry in the table of exception handlers. ARM\'s table has 16 entries of 128 bytes; the CPU picks one by the kind of exception and where it came from. Register <code>VBAR_EL1</code> holds the table\'s address.', ru: 'Запись в таблице обработчиков исключений. В таблице ARM 16 записей по 128 байт; процессор выбирает запись по виду исключения и по тому, откуда оно пришло. Адрес таблицы хранит регистр <code>VBAR_EL1</code>.' },
@@ -20,20 +20,20 @@ Course.glossary({
   'framebuffer': { term: { en: 'framebuffer', ru: 'фреймбуфер' }, en: 'A block of memory holding one picture, pixel by pixel, row by row. The display hardware reads it. Here it is at <code>0x9D400000</code>, left there by the bootloader.', ru: 'Блок памяти с одной картинкой, пиксель за пикселем, строка за строкой. Железо дисплея его читает. Здесь он лежит по адресу <code>0x9D400000</code>, его оставил загрузчик.' },
   'stride': { term: { en: 'stride', ru: 'stride (шаг строки)' }, en: 'Bytes from the start of one row of pixels to the start of the next. It can be larger than width × bytes per pixel. Here it is exactly 1080 × 4 = 4320.', ru: 'Сколько байт от начала одной строки пикселей до начала следующей. Может быть больше, чем ширина × байт на пиксель. Здесь ровно 1080 × 4 = 4320.' },
   'a8r8g8b8': { term: { en: 'a8r8g8b8', ru: 'a8r8g8b8' }, en: 'A pixel format: 4 bytes, alpha (opacity), red, green, blue, as one 32-bit word <code>0xAARRGGBB</code>. In memory the lowest byte comes first, so the bytes are B, G, R, A.', ru: 'Формат пикселя: 4 байта, альфа (непрозрачность), красный, зелёный, синий, как одно 32-битное слово <code>0xAARRGGBB</code>. В памяти младший байт идёт первым, так что байты лежат как B, G, R, A.' },
-  'mmio': { term: { en: 'MMIO', ru: 'MMIO' }, en: 'Memory-mapped I/O: a hardware control that appears at a memory address. Reading or writing that address talks to the device. Such an address is a <b>register</b> of the device.', ru: 'Ввод-вывод, отображённый на память: управление устройством через адрес в памяти. Чтение или запись по этому адресу — разговор с устройством. Такой адрес называют <b>регистром</b> устройства.' },
+  'mmio': { term: { en: 'MMIO', ru: 'MMIO' }, en: 'Memory-mapped I/O: a hardware control that appears at a memory address. Reading or writing that address talks to the device. Such an address is a <b>register</b> of the device.', ru: 'Memory-mapped I/O, ввод-вывод, отображённый на память: управление устройством через адрес в памяти. Чтение или запись по этому адресу — разговор с устройством. Такой адрес называют <b>регистром</b> устройства.' },
   'volatile': { term: { en: 'volatile', ru: 'volatile' }, en: 'A read or write the compiler must perform exactly as written: never skip, merge or reorder it. Ordinary memory writes can be optimised away when nobody reads them back; hardware writes must not be.', ru: 'Чтение или запись, которую компилятор обязан выполнить ровно как написано: не пропускать, не склеивать, не переставлять. Обычную запись в память, которую никто не читает обратно, можно выоптимизировать; запись в железо — нельзя.' },
   'command-mode panel': { term: { en: 'command-mode panel', ru: 'панель командного режима' }, en: 'A display with its own frame memory: it changes only when the host sends it a frame. (A “video-mode” panel is instead streamed continuously.) The OnePlus 5\'s Samsung S6E3FA5 is one.', ru: 'Дисплей с собственной памятью кадра: картинка меняется, только когда хост присылает кадр. (Панель «видеорежима», наоборот, получает непрерывный поток.) Samsung S6E3FA5 в OnePlus 5 — такая.' },
-  'display engine': { term: { en: 'display engine (MDSS / DPU)', ru: 'движок дисплея (MDSS / DPU)' }, en: 'Qualcomm\'s hardware that reads framebuffers from RAM, composes them and sends frames to the panel over [[DSI]]. Its registers start at <code>0x0C901000</code>.', ru: 'Железо Qualcomm, которое читает фреймбуферы из RAM, складывает их и отправляет кадры на панель по [[DSI]]. Его регистры начинаются с <code>0x0C901000</code>.' },
+  'display engine': { term: { en: 'display engine (MDSS / DPU)', ru: 'движок дисплея (MDSS / DPU)' }, en: 'Qualcomm\'s hardware that reads framebuffers from RAM, composes them and sends frames to the panel over [[DSI]]. Its registers start at <code>0x0C901000</code>. MDSS stands for Mobile Display SubSystem, DPU for Display Processing Unit.', ru: 'Железо Qualcomm, которое читает фреймбуферы из RAM, складывает их и отправляет кадры на панель по [[DSI]]. Его регистры начинаются с <code>0x0C901000</code>. MDSS — Mobile Display SubSystem, DPU — Display Processing Unit.' },
   'dsi': { term: { en: 'DSI', ru: 'DSI' }, en: 'Display Serial Interface: the fast serial link between the display engine and the panel.', ru: 'Display Serial Interface: быстрая последовательная линия между движком дисплея и панелью.' },
   'ping-pong block': { term: { en: 'ping-pong block', ru: 'блок ping-pong' }, en: 'The last stage of the display engine before the panel link. Its <code>AUTOREFRESH_CONFIG</code> register can make it re-send frames by itself: bit 31 = on, the low 16 bits = how many vsyncs between frames.', ru: 'Последняя стадия движка дисплея перед линией к панели. Его регистр <code>AUTOREFRESH_CONFIG</code> может заставить его отправлять кадры самостоятельно: бит 31 — включено, младшие 16 бит — через сколько vsync слать кадр.' },
   'kick-off': { term: { en: 'kick-off', ru: 'пинок (kick-off)' }, en: 'Writing 1 to a control path\'s <code>START</code> register: “send one frame now”.', ru: 'Запись 1 в регистр <code>START</code> пути управления: «отправь один кадр сейчас».' },
   'vsync': { term: { en: 'vsync', ru: 'vsync' }, en: 'Vertical sync: the moment a display starts a new picture, about 60 times a second.', ru: 'Вертикальная синхронизация: момент, когда дисплей начинает новую картинку, примерно 60 раз в секунду.' },
   'watchdog': { term: { en: 'watchdog', ru: 'сторожевой таймер (watchdog)' }, en: 'A hardware timer that resets the phone unless software “pets” it regularly. It saves a hung system; running, it would also reset a kernel that never pets it.', ru: 'Аппаратный таймер, который перезагружает телефон, если программа регулярно его не «гладит». Он спасает зависшую систему; включённый, он перезагрузил бы и ядро, которое его не гладит.' },
-  'hal': { term: { en: 'HAL', ru: 'HAL' }, en: 'Hardware-abstraction layer: the traits between drivers and the rest of the OS. In this workspace it is the crate <code>hal</code>, which depends on nothing.', ru: 'Уровень абстракции железа: трейты между драйверами и остальной ОС. В этом workspace это крейт <code>hal</code>, который ни от чего не зависит.' },
+  'hal': { term: { en: 'HAL', ru: 'HAL' }, en: 'Hardware-abstraction layer: the traits between drivers and the rest of the OS. In this workspace it is the crate <code>hal</code>, which depends on nothing.', ru: 'Hardware abstraction layer, уровень абстракции железа: трейты между драйверами и остальной ОС. В этом workspace это крейт <code>hal</code>, который ни от чего не зависит.' },
   'physical address': { term: { en: 'physical address', ru: 'физический адрес' }, en: 'The real location on the chip\'s memory bus. With the MMU off, every address the code uses is physical.', ru: 'Настоящее место на шине памяти чипа. Пока MMU выключен, каждый адрес, которым пользуется код, физический.' },
   'unaligned access': { term: { en: 'unaligned access', ru: 'невыровненный доступ' }, en: 'Reading or writing N bytes at an address that is not a multiple of N, say 4 bytes at an odd address. With the MMU off it faults, so the kernel is built with <code>+strict-align</code>.', ru: 'Чтение или запись N байт по адресу, который не делится на N, например 4 байта по нечётному адресу. С выключенным MMU это сбой, поэтому ядро собирается с <code>+strict-align</code>.' },
   'adb': { term: { en: 'adb', ru: 'adb' }, en: 'Android Debug Bridge: a computer program that talks to a running Android over USB, for example to run a shell command on the phone.', ru: 'Android Debug Bridge: программа на компьютере, которая говорит с работающим Android по USB, например запускает на телефоне команду в шелле.' },
-  'uart': { term: { en: 'UART', ru: 'UART' }, en: 'The simplest serial port: two wires, bytes sent one bit at a time. On a PC it is the classic “COM port”; most boards have one for debugging.', ru: 'Самый простой последовательный порт: два провода, байты идут по одному биту. На ПК это классический «COM-порт»; на большинстве плат он есть для отладки.' },
+  'uart': { term: { en: 'UART', ru: 'UART' }, en: 'Universal asynchronous receiver-transmitter: the simplest serial port, two wires, bytes sent one bit at a time. On a PC it is the classic “COM port”; most boards have one for debugging.', ru: 'Universal asynchronous receiver-transmitter: самый простой последовательный порт, два провода, байты идут по одному биту. На ПК это классический «COM-порт»; на большинстве плат он есть для отладки.' },
   'pstore': { term: { en: 'pstore', ru: 'pstore' }, en: '“Persistent store”: a Linux feature that shows, as files in <code>/sys/fs/pstore</code>, what the previous boot left behind (its last console lines, crash reports).', ru: '«Persistent store», постоянное хранилище: механизм Linux, который показывает файлами в <code>/sys/fs/pstore</code>, что оставила предыдущая загрузка (последние строки консоли, отчёты о падениях).' },
   'ramoops': { term: { en: 'ramoops', ru: 'ramoops' }, en: 'The pstore backend that keeps those records in a reserved piece of ordinary RAM: 2 MB at <code>0xAC000000</code> on this phone. The name is “RAM” + “oops”, Linux slang for a kernel crash.', ru: 'Вариант pstore, который хранит эти записи в зарезервированном куске обычной RAM: 2 МБ по адресу <code>0xAC000000</code> на этом телефоне. Название — «RAM» + «oops», так на жаргоне Linux называют падение ядра.' },
   'dmesg': { term: { en: 'dmesg', ru: 'dmesg' }, en: 'The Linux kernel\'s own log, readable from a shell on the phone.', ru: 'Собственный журнал ядра Linux, его можно прочитать из шелла на телефоне.' },
@@ -88,88 +88,13 @@ Course.autoterm([
 Course.kit = Course.kit || {};
 const TEAL = 'rgb(0, 56, 72)', ZERO = 'rgb(24, 80, 96)', ONE = 'rgb(224, 224, 224)';
 Course.kit.TEAL = TEAL;
-Course.kit.bits = v => (v >>> 0).toString(2).padStart(32, '0');
-Course.kit.groups = v => Course.kit.bits(v).replace(/(.{4})(?=.)/g, '$1 ');
-
-/** Draws a crate dependency map: nodes [{ k, x (0..1), y (0..1), name, mac, isNew }], edges [[from, to, dashed]]; hover a crate to see what it depends on. */
-Course.kit.crateMap = (el, api, nodes, edges, info) => {
-  const out = api.readout(el);
-  const hint = '';
-  out.innerHTML = `<span class="mute">${hint}</span>`;
-  let shown = null;
-  const f = api.fig(el, (g, W, H, f) => {
-    const narrow = W < 560, fs = narrow ? 11 : 12.5;
-    const pos = {};
-    nodes.forEach(n => {
-      const w = Math.max(api.measure(g, n.name, fs, 600, true) + 18, narrow ? 52 : 70);
-      pos[n.k] = { x: 12 + n.x * (W - 24), y: 22 + n.y * (H - 44), w, h: narrow ? 26 : 30 };
-    });
-    const p = f.at;
-    let hot = null;
-    nodes.forEach(n => { const q = pos[n.k]; if (api.inRect(p, q.x - q.w / 2, q.y - q.h / 2, q.w, q.h)) hot = n.k; });
-    const deps = new Set(edges.filter(e => e[0] === hot).map(e => e[1]));
-    const ink = api.css('--ink'), mute = api.css('--mute'), acc = api.css('--accent'), hotc = api.css('--hot'), line = api.css('--line');
-    edges.forEach(([a, b, dashed]) => {
-      const A = pos[a], B = pos[b];
-      const on = a === hot;
-      const k = f.anim('e' + a + b, on ? 1 : 0);
-      const ang = Math.atan2(B.y - A.y, B.x - A.x);
-      const cut = (q, s) => { const tx = q.w / 2 / Math.abs(Math.cos(ang) || 1e-9), ty = q.h / 2 / Math.abs(Math.sin(ang) || 1e-9), d = Math.min(tx, ty) + 3; return [q.x + s * d * Math.cos(ang), q.y + s * d * Math.sin(ang)]; };
-      api.arrow(g, cut(A, 1), cut(B, -1), k > 0.02 ? api.mix(line, hotc, Math.max(k, 0.25)) : api.mix(line, mute, 0.35), 1.2 + 0.6 * k, dashed ? [4, 4] : null);
-    });
-    nodes.forEach(n => {
-      const q = pos[n.k], on = n.k === hot, dep = deps.has(n.k);
-      const k = f.anim('n' + n.k, on ? 1 : dep ? 0.6 : 0);
-      const y = q.y - 2 * (on ? k : 0);
-      g.beginPath(); g.roundRect(q.x - q.w / 2, y - q.h / 2, q.w, q.h, 6);
-      g.fillStyle = api.css('--card'); g.fill();
-      if (k > 0.01) { g.fillStyle = api.alpha(hotc, 0.08 * k); g.fill(); }
-      g.setLineDash(n.mac || n.isNew ? [4, 3] : []);
-      g.strokeStyle = k > 0.01 ? api.mix(n.mac ? mute : acc, hotc, k) : (n.mac ? mute : acc);
-      g.lineWidth = 1.3 + 0.5 * k; g.stroke(); g.setLineDash([]);
-      api.mono(g, n.name, q.x, y + 0.5, on ? hotc : ink, 'center', fs, 600, false);
-    });
-    if (hot !== shown) { shown = hot; out.innerHTML = hot ? info(hot) : `<span class="mute">${hint}</span>`; }
-  }, { height: 300 });
-  return f;
-};
+/** The workspace's crate map (engine kit depMap): nodes [{ k, x (0..1), y (0..1), name, mac, isNew }] (mac: a crate that runs on the Mac), edges [[from, to, dashed]]. */
+Course.kit.crateMap = (el, api, nodes, edges, info) => api.kit.depMap(el, api, nodes.map(n => Object.assign({}, n, { muted: n.mac })), edges, info);
 
 /** The phone's physical memory as a list of regions, low addresses on top: rows [{ a, z, name, kind: io | ram | ours | abl | fb | log, what, isNew } | { gap: true, name }]. Regions marked isNew get a magenta outline. */
-Course.kit.memMap = (el, api, R) => {
-  const out = api.readout(el);
-  const hint = '';
-  let shown = -2;
-  api.fig(el, (g, W, H, f) => {
-    const narrow = W < 560, addrW = narrow ? 86 : 104, bx = addrW + 8, bw = narrow ? W - bx - 6 : Math.min(300, W * 0.42);
-    const rh = (H - 12) / R.length;
-    const p = f.at;
-    let hot = -1;
-    R.forEach((r, i) => { if (!r.gap && api.inRect(p, 0, 6 + i * rh, W, rh)) hot = i; });
-    const col = { io: api.css('--mute'), ram: api.css('--line'), ours: api.css('--accent'), abl: api.mix(api.css('--accent'), api.css('--bg'), 0.45), fb: api.mix(api.css('--accent'), api.css('--ink'), 0.3), log: api.css('--mute') };
-    R.forEach((r, i) => {
-      const y = 6 + i * rh;
-      if (r.gap) { api.mono(g, '⋮', bx + 14, y + rh / 2, api.css('--mute'), 'left', 13, 400, false); if (r.name) api.text(g, api.L(r.name), bx + 34, y + rh / 2, api.css('--mute'), 'left', 12, 400); return; }
-      const k = f.anim('r' + i, hot === i ? 1 : 0);
-      const x = bx + 3 * k;
-      g.fillStyle = api.mix(api.alpha(col[r.kind], r.kind === 'ram' ? 0.9 : 0.35), api.alpha(api.css('--hot'), 0.35), k);
-      g.fillRect(x, y + 1, bw, rh - 2);
-      if (r.isNew) { g.strokeStyle = api.css('--hot'); g.lineWidth = 1.5; g.strokeRect(x + 0.75, y + 1.75, bw - 1.5, rh - 3.5); }
-      api.mono(g, api.hex(r.a), addrW, y + rh / 2, k > 0.5 ? api.css('--hot') : api.css('--mute'), 'right', narrow ? 10.5 : 11.5, k > 0.5 ? 600 : 400);
-      const nm = api.L(r.name);
-      if (api.measure(g, nm, 12.5, 600) < bw - 12) api.text(g, nm, x + 8, y + rh / 2, api.css('--ink'), 'left', 12.5, k > 0.5 ? 600 : 500, false);
-      else if (!narrow || bx + bw + 8 + api.measure(g, nm, 12, 500) < W) api.text(g, nm, x + bw + 8, y + rh / 2, api.css('--ink'), 'left', 12, 500);
-    });
-    if (hot !== shown) {
-      shown = hot;
-      const r = R[hot];
-      if (!r) { out.innerHTML = `<span class="mute">${hint}</span>`; return; }
-      const size = r.z ? r.z - r.a : 0;
-      const B = api.L({ en: 'bytes', ru: 'байт' });
-      const sz = size >= 1 << 20 ? `${api.dec(size)} ${B} (${+(size / (1 << 20)).toFixed(2)} MB)` : size ? `${api.dec(size)} ${B}` : '';
-      out.innerHTML = `<b class="h">${api.esc(api.L(r.name))}</b> · <code>${api.hex(r.a)}</code>${r.z ? ` – <code>${api.hex(r.z)}</code>` : ''}${sz ? ' · ' + sz : ''}<br>${api.L(r.what)}`;
-    }
-  }, { height: R.length * 25 + 12 });
-};
+Course.kit.memMap = (el, api, R) => api.kit.addressMap(el, api, R, {
+  kinds: a => ({ io: { color: a.css('--mute') }, ram: { color: a.css('--line'), alpha: 0.9 }, ours: { color: a.css('--accent') }, abl: { color: a.mix(a.css('--accent'), a.css('--bg'), 0.45) }, fb: { color: a.mix(a.css('--accent'), a.css('--ink'), 0.3) }, log: { color: a.css('--mute') } }),
+});
 
 /** Regions of physical memory that both chapters show; `kernelEnd` and `stackTop` come from the chapter's image_size. */
 Course.kit.memRows = (kernelEnd, stackTop, kernelWhat) => [
@@ -278,35 +203,87 @@ Course.lesson({
           { n: { en: 'kernel', ru: 'ядро' }, w: { en: 'Linux or home-made', ru: 'Linux или самодельное' }, ours: true, what: { en: 'Normally Linux from the <code>boot</code> partition. With <code>fastboot boot</code>, the 5 568 bytes from RAM.', ru: 'Обычно Linux из раздела <code>boot</code>. С <code>fastboot boot</code> — 5 568 байт из RAM.' } },
           { n: 'Android', w: { en: 'apps, EL0', ru: 'приложения, EL0' }, off: true, what: { en: 'Started by Linux. When the kernel replaces Linux, nothing starts here.', ru: 'Их запускает Linux. Когда вместо Linux работает ядро из этой главы, здесь ничего не запускается.' } },
         ];
-        const out = api.readout(el);
-        let shown = -2;
-        api.fig(el, (g, W, H, f) => {
-          const narrow = W < 560, n = S.length, gap = narrow ? 14 : 26;
-          const bw = narrow ? W - 20 : (W - 20 - gap * (n - 1)) / n, bh = narrow ? 40 : 62;
-          const pos = S.map((s, i) => narrow ? [10, 6 + i * (bh + gap)] : [10 + i * (bw + gap), 20]);
-          const p = f.at;
-          let hot = -1;
-          pos.forEach(([x, y], i) => { if (api.inRect(p, x, y, bw, bh)) hot = i; });
-          const acc = api.css('--accent'), hotc = api.css('--hot'), ink = api.css('--ink'), mute = api.css('--mute'), line = api.css('--line');
-          S.forEach((s, i) => {
-            const [x, y] = pos[i], k = f.anim('s' + i, hot === i ? 1 : 0);
-            g.beginPath(); g.roundRect(x, y - 2 * k, bw, bh, 6); g.fillStyle = api.css('--card'); g.fill();
-            if (s.ours) { g.fillStyle = api.alpha(acc, 0.14); g.fill(); }
-            g.setLineDash(s.off ? [4, 3] : []);
-            g.strokeStyle = api.mix(s.ours ? acc : s.off ? mute : line, hotc, k); g.lineWidth = 1.3; g.stroke(); g.setLineDash([]);
-            const tx = narrow ? x + 12 : x + bw / 2, al = narrow ? 'left' : 'center';
-            api.text(g, api.L(s.n), tx, y + (narrow ? bh / 2 : 22) - 2 * k, s.off ? mute : k > 0.5 ? hotc : ink, al, 13.5, 600);
-            api.text(g, api.L(s.w), narrow ? x + bw - 12 : tx, y + (narrow ? bh / 2 : 44) - 2 * k, mute, narrow ? 'right' : 'center', 11.5, 400);
-            if (i < n - 1) narrow ? api.arrow(g, [x + 30, y + bh + 1], [x + 30, y + bh + gap - 2], mute, 1.2) : api.arrow(g, [x + bw + 3, y + bh / 2], [x + bw + gap - 3, y + bh / 2], mute, 1.2);
-          });
-          if (hot !== shown) { shown = hot; out.innerHTML = hot >= 0 ? `<b class="h">${api.esc(api.L(S[hot].n))}</b> · ${api.L(S[hot].what)}` : ''; }
-        }, { height: el.clientWidth < 560 ? 5 * 54 + 4 : 104 });
+        api.kit.chain(el, api, S.map(s => ({ name: s.n, note: s.w, what: s.what, ours: s.ours, off: s.off })));
       },
     },
     { type: 'text', html: {
-      en: '<p>Two programs from the chain stay in memory after the jump: the secure firmware and Qualcomm\'s hypervisor. They run with more privilege than any kernel. An arm64 CPU has four privilege levels, called exception levels: EL0 for apps, EL1 for a kernel, EL2 for a hypervisor (a program that can run several kernels side by side), EL3 for the secure firmware. Code at one level cannot touch the registers and memory reserved for a higher one. A kernel normally runs at EL1; the first row of squares on the photo shows the level number.</p>',
-      ru: '<p>Две программы из цепочки остаются в памяти и после прыжка: защищённая прошивка и гипервизор Qualcomm. Привилегий у них больше, чем у ядра. У процессора arm64 четыре уровня привилегий. Их называют уровнями исключений: EL0 для приложений, EL1 для ядра, EL2 для гипервизора (программы, которая может запускать несколько ядер рядом), EL3 для защищённой прошивки. Код с одного уровня не может трогать регистры и память, отведённые уровню выше. Ядро обычно работает на EL1; номер уровня показывает первая строка квадратиков на фото.</p>',
+      en: '<p>Two programs from the chain stay in memory after the jump: the secure firmware and Qualcomm\'s hypervisor. They run with more privilege than any kernel. An arm64 CPU has four privilege levels, called exception levels: EL0 for apps, EL1 for a kernel, EL2 for a hypervisor (a program that can run several kernels side by side), EL3 for the secure firmware. Code at one level cannot touch the registers and memory reserved for a higher one. A kernel normally runs at EL1; the first row of squares on the photo shows the level number.</p><p>They stay because the kernel keeps needing them. Restarting the phone, switching CPU cores on and off and putting them to sleep all go through the secure firmware: the kernel asks it with a special instruction, <code>smc</code>. It also holds the keys and fingerprint data, which the kernel never sees. The modem\'s processor and the secure firmware use the same memory chip as the kernel, and their regions are closed to it: the firmware and the hypervisor set these rules before the kernel starts. Nothing can take over their levels: the CPU starts at EL3, and each stage only moves down. Code climbs back up only by calling the level above, and that call is handled by the code already sitting there. So our kernel gets EL1: EL2 and EL3 were taken before it started.</p>',
+      ru: '<p>Две программы из цепочки остаются в памяти и после прыжка: защищённая прошивка и гипервизор Qualcomm. Привилегий у них больше, чем у ядра. У процессора arm64 четыре уровня привилегий. Их называют уровнями исключений: EL0 для приложений, EL1 для ядра, EL2 для гипервизора (программы, которая может запускать несколько ядер рядом), EL3 для защищённой прошивки. Код с одного уровня не может трогать регистры и память, отведённые уровню выше. Ядро обычно работает на EL1; номер уровня показывает первая строка квадратиков на фото.</p><p>Они остаются, потому что ядру они нужны всё время. Перезагрузка телефона, включение и выключение ядер процессора, их сон — всё это делает защищённая прошивка: ядро просит её специальной инструкцией <code>smc</code>. Ещё она хранит ключи и данные отпечатков, которых ядро не видит. Процессор модема и защищённая прошивка пользуются той же микросхемой памяти, что и ядро, но их области для ядра закрыты: эти правила прошивка и гипервизор задают ещё до старта ядра. Занять их уровни нельзя: процессор стартует на EL3, и каждая стадия только спускается ниже. Подняться обратно код может только вызовом уровня выше, а этот вызов обрабатывает код, который там уже сидит. Поэтому нашему ядру достаётся EL1: EL2 и EL3 заняты ещё до его старта.</p>',
     } },
+    {
+      type: 'widget',
+      title: { en: 'Who stays in memory, and how the kernel reaches them', ru: 'Кто остаётся в памяти и как ядро до них достаёт' },
+      caption: { en: 'More privilege further down. The kernel sends requests down with <code>smc</code>; part of the RAM is closed to it.', ru: 'Чем ниже, тем больше привилегий. Ядро шлёт запросы вниз инструкцией <code>smc</code>; часть RAM для него закрыта.' },
+      setup(el, api) {
+        const LV = [
+          { n: 'EL0', who: { en: 'apps', ru: 'приложения' }, off: true, what: { en: 'Android apps. They ask the kernel for things the same way, one level up, with the <code>svc</code> instruction. The kernel of this chapter starts no apps.', ru: 'Приложения Android. Они просят ядро о чём-то так же, на уровень выше, инструкцией <code>svc</code>. Ядро этой главы приложений не запускает.' } },
+          { n: 'EL1', who: { en: 'kernel', ru: 'ядро' }, ours: true, what: { en: 'The kernel. It reads and writes most of the RAM by itself and asks the firmware for what it may not do.', ru: 'Ядро. Большую часть RAM оно читает и пишет само, а о том, что ему нельзя, просит прошивку.' } },
+          { n: 'EL2', who: { en: 'hypervisor', ru: 'гипервизор' }, what: { en: 'Qualcomm\'s hypervisor. Before the kernel started, it and the firmware set the rules for which RAM the kernel may touch. After that it is rarely called.', ru: 'Гипервизор Qualcomm. До старта ядра он вместе с прошивкой задал правила, какую RAM ядру можно трогать. После этого к нему обращаются редко.' } },
+          { n: 'EL3', who: { en: 'secure firmware', ru: 'защищённая прошивка' }, what: { en: 'Restarts the phone, switches CPU cores on and off, puts them to sleep, keeps the keys and fingerprint data.', ru: 'Перезагружает телефон, включает и выключает ядра процессора, усыпляет их, хранит ключи и данные отпечатков.' } },
+        ];
+        const RAM = [
+          { n: { en: 'open', ru: 'открыто' }, open: true, what: { en: 'Most of the RAM: the kernel\'s code and data, the screen memory. The kernel reads and writes it directly.', ru: 'Большая часть RAM: код и данные ядра, память экрана. Ядро читает и пишет её напрямую.' } },
+          { n: { en: 'modem', ru: 'модем' }, what: { en: 'Memory of the modem\'s own processor. Closed to the kernel: its access does not go through.', ru: 'Память собственного процессора модема. Для ядра закрыта: его обращение не проходит.' } },
+          { n: { en: 'firmware', ru: 'прошивка' }, what: { en: 'Memory of the secure firmware: its code and keys. Closed to the kernel.', ru: 'Память защищённой прошивки: её код и ключи. Для ядра закрыта.' } },
+        ];
+        const SMC = { en: 'A request: the kernel puts the function number in register <code>x0</code> and executes <code>smc</code>. The CPU switches to EL3, the firmware does the work, the answer comes back in <code>x0</code>, and the kernel goes on with its next instruction. A restart never comes back.', ru: 'Запрос: ядро кладёт номер функции в регистр <code>x0</code> и выполняет <code>smc</code>. Процессор переключается на EL3, прошивка делает работу, ответ возвращается в <code>x0</code>, и ядро продолжает со следующей инструкции. Перезагрузка не возвращается.' };
+        const WALL = { en: 'The chip blocks the kernel\'s access to these regions. The rules were set by the firmware and the hypervisor before the kernel started.', ru: 'Чип не пускает ядро в эти области. Правила задали прошивка и гипервизор ещё до старта ядра.' };
+        const out = api.readout(el);
+        let shown = '';
+        const idle = { en: 'Point at a level, an arrow or a piece of RAM.', ru: 'Наведите на уровень, стрелку или кусок RAM.' };
+        api.fig(el, (g, W, H, f) => {
+          const narrow = W < 560;
+          const top = 10, lh = (H - 20) / 4, bx = 8, bw = W * (narrow ? 0.44 : 0.46);
+          const rx = W * (narrow ? 0.74 : 0.76), rw = W - 10 - rx, wx = W * (narrow ? 0.64 : 0.66);
+          const seg = [[top + 14, top + 2 * lh - 8], [top + 2 * lh + 2, top + 3 * lh - 4], [top + 3 * lh + 4, H - 10]];
+          const acc = api.css('--accent'), hotc = api.css('--hot'), ink = api.css('--ink'), mute = api.css('--mute'), line = api.css('--line');
+          const yOf = i => top + i * lh + lh / 2;
+          const sx = bx + bw - (narrow ? 22 : 34);
+          const p = f.at;
+          let hot = '';
+          LV.forEach((l, i) => { if (api.inRect(p, bx, top + i * lh, bw, lh)) hot = 'l' + i; });
+          RAM.forEach((r, i) => { if (api.inRect(p, rx, seg[i][0], rw, seg[i][1] - seg[i][0])) hot = 'r' + i; });
+          if (api.inRect(p, sx - 14, yOf(1) + 8, 28, yOf(3) - yOf(1) - 16)) hot = 'smc';
+          if (api.inRect(p, wx - 10, seg[1][0], 20, seg[2][1] - seg[1][0])) hot = 'wall';
+          LV.forEach((l, i) => {
+            const y = top + i * lh, k = f.anim('l' + i, hot === 'l' + i ? 1 : 0);
+            g.fillStyle = api.mix(api.alpha(l.ours ? acc : mute, l.ours ? 0.16 : 0.05 + i * 0.03), api.alpha(hotc, 0.14), k);
+            g.fillRect(bx, y + 2, bw, lh - 4);
+            api.mono(g, l.n, bx + 10, y + lh / 2, l.off ? mute : l.ours ? acc : ink, 'left', narrow ? 13 : 15, 700, false);
+            api.text(g, api.L(l.who), bx + (narrow ? 46 : 58), y + lh / 2, l.off ? mute : k > 0.5 ? hotc : ink, 'left', narrow ? 11.5 : 13, 500, false);
+          });
+          const ks = f.anim('smc', hot === 'smc' ? 1 : 0), sc = api.mix(acc, hotc, ks);
+          api.arrow(g, [sx, yOf(1) + 10], [sx, yOf(3) - 10], sc, 1.6 + ks);
+          api.arrow(g, [sx - 12, yOf(3) - 10], [sx - 12, yOf(1) + 10], api.alpha(sc, 0.7), 1.2, [4, 3]);
+          api.mono(g, 'smc', sx + 7, yOf(2), sc, 'left', 12, 700, true);
+          RAM.forEach((r, i) => {
+            const [y0, y1] = seg[i], k = f.anim('r' + i, hot === 'r' + i ? 1 : 0);
+            g.save(); g.beginPath(); g.rect(rx, y0, rw, y1 - y0);
+            g.fillStyle = r.open ? api.alpha(acc, 0.14) : api.alpha(mute, 0.08); g.fill(); g.clip();
+            if (!r.open) { g.strokeStyle = api.alpha(mute, 0.35); g.lineWidth = 1; for (let d = -H; d < rw + H; d += 8) { g.beginPath(); g.moveTo(rx + d, y0); g.lineTo(rx + d + (y1 - y0), y1); g.stroke(); } }
+            g.restore();
+            g.strokeStyle = api.mix(r.open ? acc : line, hotc, k); g.lineWidth = 1.3; g.strokeRect(rx, y0, rw, y1 - y0);
+            api.text(g, api.L(r.n), rx + rw / 2, (y0 + y1) / 2, k > 0.5 ? hotc : r.open ? ink : mute, 'center', narrow ? 11 : 12.5, 600, true);
+          });
+          api.text(g, 'RAM', rx + rw / 2, top + 4, mute, 'center', 10.5, 600);
+          const kw = f.anim('wall', hot === 'wall' ? 1 : 0), wc = api.mix(mute, hotc, kw);
+          g.setLineDash([5, 4]); g.strokeStyle = wc; g.lineWidth = 2; g.beginPath(); g.moveTo(wx, seg[1][0]); g.lineTo(wx, seg[2][1]); g.stroke(); g.setLineDash([]);
+          const from = [bx + bw + 4, yOf(1)];
+          api.arrow(g, from, [rx - 3, (seg[0][0] + seg[0][1]) / 2], acc, 1.4);
+          [1, 2].forEach(i => {
+            const ty = (seg[i][0] + seg[i][1]) / 2, ex = wx - 6;
+            api.line(g, from, [ex, ty], api.alpha(mute, 0.8), 1.2, [3, 3]);
+            const c = 4.5; api.line(g, [ex - c, ty - c], [ex + c, ty + c], wc, 2); api.line(g, [ex - c, ty + c], [ex + c, ty - c], wc, 2);
+          });
+          const key = hot || '';
+          if (key !== shown) {
+            shown = key;
+            const pick = key[0] === 'l' ? [LV[+key[1]].n + ' · ' + api.L(LV[+key[1]].who), LV[+key[1]].what] : key[0] === 'r' ? ['RAM · ' + api.L(RAM[+key[1]].n), RAM[+key[1]].what] : key === 'smc' ? ['smc', SMC] : key === 'wall' ? [api.L({ en: 'closed regions', ru: 'закрытые области' }), WALL] : null;
+            out.innerHTML = pick ? `<b class="h">${api.esc(pick[0])}</b> · ${api.L(pick[1])}` : api.L(idle);
+          }
+        }, { height: el.clientWidth < 560 ? 260 : 250 });
+      },
+    },
 
     { type: 'h', id: 'fastboot', text: { en: '<code>fastboot boot</code> starts an image from RAM', ru: '<code>fastboot boot</code> запускает образ из RAM' } },
     { type: 'text', html: {
